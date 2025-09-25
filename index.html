@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Швейное ателье: Пошив на заказ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #2c3e50;
+            background-color: #f8f9fa;
+            scroll-behavior: smooth;
+        }
+
+        .text-brown-600 {
+            color: #A0522D;
+            font-family: 'Lobster', cursive;
+        }
+
+        .text-brown-600:hover {
+            font-size: 25px;
+            transition: 0.7s;
+        }
+
+        nav a {
+            font-family: 'Lobster', cursive;
+        }
+
+        nav a:hover {
+            color: #bf6d47;
+            font-size: 18px;
+            transition: 0.5s;
+        }
+
+        .bg-brown-600 {
+            background-color: #A0522D;
+            
+        }
+        .hover\:bg-brown-700:hover {
+            background-color: #8B4513;
+        }
+        .text-brown-500 {
+            color: #D2B48C;
+        }
+        .btn-primary {
+            background-color: #bf6d47;
+            color: rgb(249, 244, 244);
+            transition: all 0.3s ease-in-out;
+            transform: scale(1);
+        }
+        .btn-primary:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .card {
+            border-radius: 0.5rem;
+            transition: transform 0.3s ease-in-out;
+            transform: translateY(0);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .service-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .portfolio-item {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .portfolio-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .headermodal-btn:hover {
+            color: white;
+            position: static;
+        }
+
+        .headermodal-btn {
+            background-color: #bf6d47;
+            color: rgb(249, 244, 244);
+            transition: 0.3s;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(12, 12, 12, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #lang-menu-btn {
+            color: #fff;
+            background-color: #A0522D;
+        }
+
+        #lang-menu-btn:hover {
+            border: 1px solid brown;
+            color: brown;
+            background-color: #fff;
+            transition: all 0.5s ease;
+            position: static;
+        }
+
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm py-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center px-6">
+            <a href="#" class="flex items-center space-x-2">
+                <img src="https://placehold.co/40x40/A0522D/ffffff?text=Z" alt="Логотип" class="rounded-full">
+                <span class="text-xl font-bold text-brown-600">Zapa.toskz</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-6 font-medium text-gray-700">
+                <a href="#about" class="hover:text-brown-500 transition-colors duration-200" data-lang-key="nav-about">О нас</a>
+                <a href="#services" class="hover:text-brown-500 transition-colors duration-200" data-lang-key="nav-services">Услуги</a>
+                <a href="#portfolio" class="hover:text-brown-500 transition-colors duration-200" data-lang-key="nav-portfolio">Портфолио</a>
+                <a href="#testimonials" class="hover:text-brown-500 transition-colors duration-200" data-lang-key="nav-testimonials">Отзывы</a>
+                <a href="#contact" class="hover:text-brown-500 transition-colors duration-200" data-lang-key="nav-contact">Контакты</a>
+                <a href="#contact" class="bg-brown-600 text-white px-6 py-2 rounded-full font-semibold hidden md:block hover:bg-brown-700 transition-colors duration-200" data-lang-key="nav-order" style="color: #fff;">Закaзать</a>
+                
+                <!-- Language Selector -->
+                <div class="relative inline-block text-left">
+                    <button id="lang-menu-btn" class="bg-brown-600 text-white-800 p-2 rounded-full hover:bg-gray-200 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5.09a7.002 7.002 0 011.666 4.908M18.905 11H20.945a7.002 7.002 0 01-1.666 4.908M12 21.082V19.011a7.001 7.001 0 01-5.167-1.34L3.055 16.945M12 21.082V19.011a7.001 7.001 0 015.167-1.34L20.945 16.945M12 21.082V19.011a7.001 7.001 0 015.167-1.34L20.945 16.945M12 3.082V5.011a7.001 7.001 0 01-5.167-1.34L3.055 7.055M12 3.082V5.011a7.001 7.001 0 015.167-1.34L20.945 7.055"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="hidden absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 divide-y divide-gray-100 focus:outline-none">
+                        <div class="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 flex items-center" role="menuitem" data-lang="ru">
+                                <img src="https://flagcdn.com/ru.svg" alt="Russian Flag" class="w-5 h-auto mr-2"> Русский
+                            </a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 flex items-center" role="menuitem" data-lang="en">
+                                <img src="https://flagcdn.com/us.svg" alt="English Flag" class="w-5 h-auto mr-2"> English
+                            </a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 flex items-center" role="menuitem" data-lang="es">
+                                <img src="https://flagcdn.com/es.svg" alt="Spanish Flag" class="w-5 h-auto mr-2"> Español
+                            </a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 flex items-center" role="menuitem" data-lang="fr">
+                                <img src="https://flagcdn.com/fr.svg" alt="French Flag" class="w-5 h-auto mr-2"> Français
+                            </a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 flex items-center" role="menuitem" data-lang="it">
+                                <img src="https://flagcdn.com/it.svg" alt="Italian Flag" class="w-5 h-auto mr-2"> Italiano
+                            </a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 flex items-center" role="menuitem" data-lang="zh">
+                                <img src="https://flagcdn.com/cn.svg" alt="Chinese Flag" class="w-5 h-auto mr-2"> 中文
+                            </a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 flex items-center" role="menuitem" data-lang="hi">
+                                <img src="https://flagcdn.com/in.svg" alt="Hindi Flag" class="w-5 h-auto mr-2"> हिन्दी
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg py-4 px-6">
+            <nav class="flex flex-col space-y-4 text-center font-medium">
+                <a href="#about" class="hover:text-brown-500 transition-colors duration-200" data-lang-key="nav-about">О нас</a>
+                <a href="#services" class="hover:text-brown-500 transition-colors duration-200" data-lang-key="nav-services">Услуги</a>
+                <a href="#portfolio" class="hover:text-brown-500 transition-colors duration-200" data-lang-key="nav-portfolio">Портфолио</a>
+                <a href="#testimonials" class="hover:text-brown-500 transition-colors duration-200" data-lang-key="nav-testimonials">Отзывы</a>
+                <a href="#contact" class="hover:text-brown-500 transition-colors duration-200" data-lang-key="nav-contact">Контакты</a>
+                <a href="#contact" class="headermodal-btn bg-brown-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-brown-700 transition-colors duration-200" data-lang-key="nav-order">Заказать</a>
+            </nav>
+            <!-- Language Selector for Mobile -->
+            <div class="relative inline-block text-left w-full mt-4">
+                <select id="language-select-mobile" class="w-full bg-gray-200 rounded-md py-2 px-3 text-sm focus:outline-none cursor-pointer">
+                    <option value="ru">Русский</option>
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="it">Italiano</option>
+                    <option value="zh">中文</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen bg-cover bg-center flex items-center justify-center text-center" style="background-image: url('img/background-img.png');">
+        <div class="absolute inset-0 bg-black opacity-50"></div>
+        <div class="relative z-10 text-white px-4">
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight text-shadow" data-lang-key="hero-title" style="font-family: 'Lobster', cursive; font-size: 45px;">
+                Ваш стиль, наша мастерская
+            </h1>
+            <p class="mt-4 md:text-xl font-light text-shadow" data-lang-key="hero-subtitle" style="font-family: 'Lobster', cursive; font-size: 20px;">
+                Создаем уникальную одежду, идеально подходящую для вас.
+            </p>
+            <a href="#contact" class="mt-8 inline-block px-10 py-4 font-semibold text-lg rounded-full btn-primary shadow-lg" data-lang-key="hero-button" style="font-family: 'Lobster', cursive;">
+                Начать свой заказ
+            </a>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4" data-lang-key="about-title" style="font-family: 'Courier New', Courier, monospace; font-size: 45px; margin-top: 45px;">О нас</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto" data-lang-key="about-descriptio" style="font-family: 'Courier New', Courier, monospace; font-size: 20px; margin-top: 40px;">
+                Я шью почти долгие годы и имею большой опыт в этом деле, я увлеченна своим делом.
+                Я верю, что одежда должна быть не только красивой, но и идеально сидеть.
+                Каждый мой клиент получает индивидуальный подход, от выбора ткани до финальной примерки.
+            </p>
+            <div class="flex justify-center mt-8">
+                <img src="img/aboutus.png" alt="Портниха за работой" class="rounded-lg max-w-sm w-full md:max-w-md">
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 mt-12">
+                <div id="about-card" class="card p-6 bg-gray-50 rounded-lg text-center">
+                    <h3 class="font-bold text-xl mb-2 text-brown-600" data-lang-key="about-card1-title">Индивидуальный подход</h3>
+                    <p class="text-gray-600" data-lang-key="about-card1-descriptio">Я прислушиваюсь к вашим пожеланиям, чтобы создать вещь, которая отражает вашу личность.</p>
+                </div>
+                <div id="about-card" class="card p-6 bg-gray-50 rounded-lg text-center">
+                    <h3 class="font-bold text-xl mb-2 text-brown-600" data-lang-key="about-card2-title">Высокое качество</h3>
+                    <p class="text-gray-600" data-lang-key="about-card2-descriptio">Я использую только лучшие материалы и традиционные швейные техники для долговечности.</p>
+                </div>
+                <div id="about-card" class="card p-6 bg-gray-50 rounded-lg text-centr">
+                    <h3 class="font-bold text-xl mb-2 text-brown-600" data-lang-key="about-card3-title">Безупречная посадка</h3>
+                    <p class="text-gray-600" data-lang-key="about-card3-descriptio">Мои изделия идеально сидят, подчеркивая достоинства вашей фигуры.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4" data-lang-key="services-titl">Мои услуги</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-12" data-lang-key="services-descriptio">
+                Я предлагаю широкий спектр услуг по пошиву на заказ:
+            </p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card bg-white rounded-lg overflow-hidden text-left">
+                    <img src="img/services.jpg" alt="Деловые костюмы" class="service-image">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2" data-lang-key="services-card1-titl">Пошив накидок</h3>
+                        <p class="text-gray-600" data-lang-key="services-card1-descriptio">Нежные накидки для вашего образа в прохладные вечера. Могу сделать любого цвета и формата.</p>
+                    </div>
+                </div>
+                <div class="card bg-white rounded-lg overflow-hidden text-left">
+                    <img src="img/services-2.jpg" alt="Вечерние платья" class="service-image">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2" data-lang-key="services-card2-titl">Пошив тапочек</h3>
+                        <p class="text-gray-600" data-lang-key="services-card2-descriptio">Создаю тапочки, на заказ. Эти заказывали на новый год, могу делать на любую тему. Они теплые и не дадут вам замерзнуть.</p>
+                    </div>
+                </div>
+                <div class="card bg-white rounded-lg overflow-hidden text-left">
+                    <img src="img/services-3.jpg" alt="Повседневная одежда" class="service-image">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2" data-lang-key="services-card3-titl">Пошив платков</h3>
+                        <p class="text-gray-600" data-lang-key="services-card3-descriptio">Копкатные, легкие в стирке и мягкие платки на заказ. Могу сделать как накидку или же как длинное полотенце.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-16 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4" data-lang-key="portfolio-titl">Мое портфолио</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-12" data-lang-key="portfolio-descriptio">
+                Взгляните на некоторые из моих последних работ.
+            </p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="overflow-hidden rounded-lg hover:shadow-xl transition-shadow duration-300 portfolio-item" data-image="img/services.jpg">
+                    <img src="img/services.jpg" alt="Портфолио 1" class="w-full h-auto object-cover">
+                </div>
+                <div class="overflow-hidden rounded-lg hover:shadow-xl transition-shadow duration-300 portfolio-item" data-image="img/services-2.jpg">
+                    <img src="img/services-2.jpg" alt="Портфолио 2" class="w-full h-auto object-cover">
+                </div>
+                <div class="overflow-hidden rounded-lg hover:shadow-xl transition-shadow duration-300 portfolio-item" data-image="img/services-5.jpg">
+                    <img src="img/services-5.jpg" width="300px" alt="Портфолио 4" class="w-full h-auto object-cover">
+                </div>
+                <div class="overflow-hidden rounded-lg hover:shadow-xl transition-shadow duration-300 portfolio-item" data-image="img/services-4.jpg">
+                    <img src="img/services-4.jpg" width="300px" alt="Портфолио 4" class="w-full h-auto object-cover">
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Portfolio -->
+    <div id="image-modal" class="modal">
+        <span class="close-btn">&times;</span>
+        <img class="modal-content" id="modal-image">
+    </div>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4" data-lang-key="testimonials-title">Отзывы клиентов</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-12" data-lang-key="testimonials-description">
+                Слова благодарности от тех, кто доверил мне свой стиль.
+            </p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg card">
+                    <p class="italic text-gray-700" data-lang-key="testimonial1-tex">"Профессионализм и внимание к деталям на высшем уровне. Тапочки теплые и мягкие. Я очень доволен результатом."</p>
+                    <p class="font-semibold mt-4 text-brown-600" data-lang-key="testimonial1-author">- Александр И.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg card">
+                    <p class="italic text-gray-700" data-lang-key="testimonial2-tex">"Моя вечернея накидка превзошло все ожидания. Спасибо за то, что помогли воплотить мою мечту в реальность!"</p>
+                    <p class="font-semibold mt-4 text-brown-600" data-lang-key="testimonial2-author">- Мария К.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg card">
+                    <p class="italic text-gray-700" data-lang-key="testimonial3-tex">"Уже не первый раз заказываю тапочки здесь. Каждый раз результат идеален. Спасибо за работу. Адиос!"</p>
+                    <p class="font-semibold mt-4 text-brown-600" data-lang-key="testimonial3-author">- Елена П.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-4" data-lang-key="contact-title">Контакты</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-12" data-lang-key="contact-descriptio">
+                Свяжитесь с мной удобным для вас способом.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center items-start md:space-x-8 max-w-2xl mx-auto">
+                <!-- Our Contacts -->
+                <div class="mb-8 md:mb-0 text-left md:w-1/2">
+                    <h3 class="text-2xl font-bold mb-4" data-lang-key="contact-info-titl">Мои контакты</h3>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-center">
+                            <!-- Phone Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-brown-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.158l-2.498 1.499a1 1 0 00-.498 1.158l.74 2.22a1 1 0 001.158.502l2.22-.74a1 1 0 011.158.498l1.499 2.498a1 1 0 011.158.502l4.493 1.498a1 1 0 01.684.948V19a2 2 0 01-2 2h-1C9.722 21 3 14.278 3 6V5z" />
+                            </svg>
+                            <span>+34 621 05 80 00</span>
+                        </li>
+                        <li class="flex items-center">
+                            <!-- Instagram Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-brown-600 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M7.5 1.5h9a6 6 0 016 6v9a6 6 0 01-6 6h-9a6 6 0 01-6-6v-9a6 6 0 016-6z" />
+                                <path fill-rule="evenodd" d="M12 16.5a4.5 4.5 0 100-9 4.5 4.5 0 000 9zM12 15a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+                                <path d="M18 6.5a.5.5 0 100-1 .5.5 0 000 1z" />
+                            </svg>
+                            <span><a href="https://www.instagram.com/zapa.toskz?igsh=MWVreTdkZ2Rxb3RhdQ==" target="_blank" class="hover:underline">@zapa.toskz</a></span>
+                        </li>
+                        <li class="flex items-center">
+                            <!-- Location Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-brown-600 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.99 1.99 0 01-2.828 0L6.343 16.657a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <span>Calle Bella Antonia, 1</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Contact Form -->
+                <form id="contact-form" class="max-w-lg mx-auto bg-gray-50 p-8 rounded-lg md:w-1/2">
+                    <h3 class="text-2xl font-bold mb-4 text-center" data-lang-key="form-title">Отправить сообщение</h3>
+                    <div class="mb-4 text-left">
+                        <label for="name" class="block text-gray-700 font-bold mb-2" data-lang-key="form-name">Ваше имя</label>
+                        <input type="text" id="name" name="name" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brown-600" required>
+                    </div>
+                    <div class="mb-4 text-left">
+                        <label for="email" class="block text-gray-700 font-bold mb-2" data-lang-key="form-email">Email</label>
+                        <input type="email" id="email" name="email" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brown-600" required>
+                    </div>
+                    <div class="mb-4 text-left">
+                        <label for="message" class="block text-gray-700 font-bold mb-2" data-lang-key="form-message">Сообщение</label>
+                        <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brown-600" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full btn-primary font-bold py-3 px-6 rounded-md" data-lang-key="form-submit">Отправить</button>
+                    <p id="success-message" class="hidden mt-4 text-center text-green-600 font-bold" data-lang-key="form-success">Спасибо! Ваше сообщение отправлено.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p data-lang-key="footer-tex">С любовью от Zapatos</p>
+        </div>
+    </footer>
+
+    <script>
+        // Объект с переводами для разных языков
+        const translations = {
+            'ru': {
+                'nav-about': 'О нас',
+                'nav-services': 'Услуги',
+                'nav-portfolio': 'Портфолио',
+                'nav-testimonials': 'Отзывы',
+                'nav-contact': 'Контакты',
+                'nav-order': 'Заказать',
+                'hero-title': 'Ваш стиль, наша мастерская',
+                'hero-subtitle': 'Создаем уникальную одежду, идеально подходящую для вас.',
+                'hero-button': 'Начать свой заказ',
+                'about-title': 'О нас',
+                'about-description': 'Мы — команда опытных портных, увлеченных своим делом. Мы верим, что одежда должна быть не только красивой, но и идеально сидеть. Каждый наш клиент получает индивидуальный подход, от выбора ткани до финальной примерки.',
+                'about-card1-title': 'Индивидуальный подход',
+                'about-card1-description': 'Мы прислушиваемся к вашим пожеланиям, чтобы создать вещь, которая отражает вашу личность.',
+                'about-card2-title': 'Высокое качество',
+                'about-card2-description': 'Мы используем только лучшие материалы и традиционные швейные техники для долговечности.',
+                'about-card3-title': 'Безупречная посадка',
+                'about-card3-description': 'Наши изделия идеально сидят, подчеркивая достоинства вашей фигуры.',
+                'services-title': 'Наши услуги',
+                'services-description': 'Мы предлагаем широкий спектр услуг по пошиву на заказ:',
+                'services-card1-title': 'Пошив деловых костюмов',
+                'services-card1-description': 'Элегантность и комфорт для вашего профессионального образа.',
+                'services-card2-title': 'Пошив вечерних платьев',
+                'services-card2-description': 'Создаем платья, которые заставят вас сиять на любом мероприятии.',
+                'services-card3-title': 'Пошив повседневной одежды',
+                'services-card3-description': 'Комфорт и стиль в каждой детали для вашего ежедневного гардероба.',
+                'portfolio-title': 'Наше портфолио',
+                'portfolio-description': 'Взгляните на некоторые из наших последних работ.',
+                'testimonials-title': 'Отзывы клиентов',
+                'testimonials-description': 'Слова благодарности от тех, кто доверил нам свой стиль.',
+                'testimonial1-text': '"Профессионализм и внимание к деталям на высшем уровне. Костюм сидит идеально. Я очень доволен результатом."',
+                'testimonial1-author': '- Александр И.',
+                'testimonial2-text': '"Мое вечернее платье превзошло все ожидания. Спасибо за то, что помогли воплотить мою мечту в реальность!"',
+                'testimonial2-author': '- Мария К.',
+                'testimonial3-text': '"Уже не первый раз заказываю одежду здесь. Каждый раз результат идеален. Спасибо за вашу работу!"',
+                'testimonial3-author': '- Елена П.',
+                'contact-title': 'Контакты',
+                'contact-description': 'Свяжитесь с нами удобным для вас способом.',
+                'contact-info-title': 'Наши контакты',
+                'form-title': 'Отправить сообщение',
+                'form-name': 'Ваше имя',
+                'form-email': 'Email',
+                'form-message': 'Сообщение',
+                'form-submit': 'Отправить',
+                'form-success': 'Спасибо! Ваше сообщение отправлено.',
+                'footer-text': '&copy; 2024 Stitch & Style. Все права защищены.'
+            },
+            'en': {
+                'nav-about': 'About Us',
+                'nav-services': 'Services',
+                'nav-portfolio': 'Portfolio',
+                'nav-testimonials': 'Testimonials',
+                'nav-contact': 'Contact',
+                'nav-order': 'Order Now',
+                'hero-title': 'Your Style, Our Workshop',
+                'hero-subtitle': 'We create unique garments that fit you perfectly.',
+                'hero-button': 'Start Your Custom Order',
+                'about-title': 'About Us',
+                'about-description': 'We are a team of experienced tailors passionate about our craft. We believe clothes should not only be beautiful but also fit perfectly. Every client receives a personalized approach, from choosing the fabric to the final fitting.',
+                'about-card1-title': 'Personalized Approach',
+                'about-card1-description': 'We listen to your wishes to create a piece that reflects your personality.',
+                'about-card2-title': 'High Quality',
+                'about-card2-description': 'We use only the best materials and traditional sewing techniques for durability.',
+                'about-card3-title': 'Flawless Fit',
+                'about-card3-description': 'Our products fit perfectly, highlighting your best features.',
+                'services-title': 'Our Services',
+                'services-description': 'We offer a wide range of custom tailoring services:',
+                'services-card1-title': 'Business Suits',
+                'services-card1-description': 'Elegance and comfort for your professional image.',
+                'services-card2-title': 'Evening Gowns',
+                'services-card2-description': 'We create dresses that will make you shine at any event.',
+                'services-card3-title': 'Casual Wear',
+                'services-card3-description': 'Comfort and style in every detail for your daily wardrobe.',
+                'portfolio-title': 'Our Portfolio',
+                'portfolio-description': 'Take a look at some of our recent work.',
+                'testimonials-title': 'Client Testimonials',
+                'testimonials-description': 'Words of appreciation from those who have trusted us with their style.',
+                'testimonial1-text': '"Professionalism and attention to detail are top-notch. The suit fits perfectly. I am very satisfied with the result."',
+                'testimonial1-author': '- Alexander I.',
+                'testimonial2-text': '"My evening gown exceeded all expectations. Thank you for helping me bring my dream to life!"',
+                'testimonial2-author': '- Maria K.',
+                'testimonial3-text': '"This is not the first time I\'ve ordered clothes here. The result is perfect every time. Thank you for your work!"',
+                'testimonial3-author': '- Elena P.',
+                'contact-title': 'Contact Us',
+                'contact-description': 'Contact us in a way that is convenient for you.',
+                'contact-info-title': 'Our Contacts',
+                'form-title': 'Send a Message',
+                'form-name': 'Your Name',
+                'form-email': 'Email',
+                'form-message': 'Message',
+                'form-submit': 'Send',
+                'form-success': 'Thank you! Your message has been sent.',
+                'footer-text': '&copy; 2024 Stitch & Style. All rights reserved.'
+            },
+            'es': {
+                'nav-about': 'Sobre Nosotros',
+                'nav-services': 'Servicios',
+                'nav-portfolio': 'Portafolio',
+                'nav-testimonials': 'Testimonios',
+                'nav-contact': 'Contacto',
+                'nav-order': 'Pedir ahora',
+                'hero-title': 'Tu Estilo, Nuestro Taller',
+                'hero-subtitle': 'Creamos prendas únicas que te quedan perfectas.',
+                'hero-button': 'Iniciar tu pedido personalizado',
+                'about-title': 'Sobre Nosotros',
+                'about-description': 'Somos un equipo de sastres experimentados apasionados por nuestro oficio. Creemos que la ropa no solo debe ser hermosa, sino que también debe ajustarse perfectamente. Cada cliente recibe un enfoque personalizado, desde la elección de la tela hasta la prueba final.',
+                'about-card1-title': 'Enfoque personalizado',
+                'about-card1-description': 'Escuchamos tus deseos para crear una prenda que refleje tu personalidad.',
+                'about-card2-title': 'Alta calidad',
+                'about-card2-description': 'Utilizamos solo los mejores materiales y técnicas de costura tradicionales para mayor durabilidad.',
+                'about-card3-title': 'Ajuste perfecto',
+                'about-card3-description': 'Nuestros productos se ajustan perfectamente, resaltando tus mejores características.',
+                'services-title': 'Nuestros Servicios',
+                'services-description': 'Ofrecemos una amplia gama de servicios de sastrería a medida:',
+                'services-card1-title': 'Trajes de negocios',
+                'services-card1-description': 'Elegancia y comodidad para tu imagen profesional.',
+                'services-card2-title': 'Vestidos de noche',
+                'services-card2-description': 'Creamos vestidos que te harán brillar en cualquier evento.',
+                'services-card3-title': 'Ropa casual',
+                'services-card3-description': 'Comodidad y estilo en cada detalle para tu guardarropa diario.',
+                'portfolio-title': 'Nuestro portafolio',
+                'portfolio-description': 'Echa un vistazo a algunos de nuestros trabajos recientes.',
+                'testimonials-title': 'Testimonios de clientes',
+                'testimonials-description': 'Palabras de agradecimiento de quienes nos han confiado su estilo.',
+                'testimonial1-text': '"El profesionalismo y la atención al detalle son de primera. El traje me queda perfecto. Estoy muy satisfecho con el resultado."',
+                'testimonial1-author': '- Alexander I.',
+                'testimonial2-text': '"Mi vestido de noche superó todas las expectativas. ¡Gracias por ayudarme a hacer realidad mi sueño!"',
+                'testimonial2-author': '- Maria K.',
+                'testimonial3-text': '"No es la primera vez que pido ropa aquí. El resultado es perfecto cada vez. ¡Gracias por tu trabajo!"',
+                'testimonial3-author': '- Elena P.',
+                'contact-title': 'Contacto',
+                'contact-description': 'Contáctanos de la manera que te sea más conveniente.',
+                'contact-info-title': 'Nuestros contactos',
+                'form-title': 'Enviar un mensaje',
+                'form-name': 'Tu nombre',
+                'form-email': 'Correo electrónico',
+                'form-message': 'Mensaje',
+                'form-submit': 'Enviar',
+                'form-success': '¡Gracias! Tu mensaje ha sido enviado.',
+                'footer-text': '&copy; 2024 Stitch & Style. Todos los derechos reservados.'
+            },
+            'fr': {
+                'nav-about': 'À propos de nous',
+                'nav-services': 'Services',
+                'nav-portfolio': 'Portefeuille',
+                'nav-testimonials': 'Témoignages',
+                'nav-contact': 'Contact',
+                'nav-order': 'Commander',
+                'hero-title': 'Votre Style, Notre Atelier',
+                'hero-subtitle': 'Nous créons des vêtements uniques qui vous vont parfaitement.',
+                'hero-button': 'Démarrer votre commande sur mesure',
+                'about-title': 'À propos de nous',
+                'about-description': 'Nous sommes une équipe de tailleurs expérimentés passionnés par notre métier. Nous pensons que les vêtements ne doivent pas seulement être beaux, mais aussi s\'ajuster parfaitement. Chaque client bénéficie d\'une approche personnalisée, du choix du tissu à l\'essayage final.',
+                'about-card1-title': 'Approche personnalisée',
+                'about-card1-description': 'Nous écoutons vos désirs pour créer une pièce qui reflète votre personnalité.',
+                'about-card2-title': 'Haute qualité',
+                'about-card2-description': 'Nous utilisons uniquement les meilleurs matériaux et techniques de couture traditionnelles pour la durabilité.',
+                'about-card3-title': 'Coupe impeccable',
+                'about-card3-description': 'Nos produits s\'ajustent parfaitement, mettant en valeur vos meilleurs atouts.',
+                'services-title': 'Nos services',
+                'services-description': 'Nous offrons une large gamme de services de couture sur mesure:',
+                'services-card1-title': 'Costumes d\'affaires',
+                'services-card1-description': 'Élégance et confort pour votre image professionnelle.',
+                'services-card2-title': 'Robes de soirée',
+                'services-card2-description': 'Nous créons des robes qui vous feront briller lors de n\'importe quel événement.',
+                'services-card3-title': 'Vêtements décontractés',
+                'services-card3-description': 'Confort et style dans chaque détail pour votre garde-robe quotidienne.',
+                'portfolio-title': 'Notre portefeuille',
+                'portfolio-description': 'Découvrez quelques-unes de nos réalisations récentes.',
+                'testimonials-title': 'Témoignages de clients',
+                'testimonials-description': 'Mots d\'appréciation de ceux qui nous ont confié leur style.',
+                'testimonial1-text': '"Le professionnalisme et l\'attention aux détails sont de premier ordre. Le costume me va parfaitement. Je suis très satisfait du résultat."',
+                'testimonial1-author': '- Alexandre I.',
+                'testimonial2-text': '"Ma robe de soirée a dépassé toutes les attentes. Merci de m\'avoir aidé à réaliser mon rêve!"',
+                'testimonial2-author': '- Marie K.',
+                'testimonial3-text': '"Ce n\'est pas la première fois que je commande des vêtements ici. Le résultat est parfait à chaque fois. Merci pour votre travail!"',
+                'testimonial3-author': '- Hélène P.',
+                'contact-title': 'Contact',
+                'contact-description': 'Contactez-nous de la manière qui vous convient le mieux.',
+                'contact-info-title': 'Nos contacts',
+                'form-title': 'Envoyer un message',
+                'form-name': 'Votre nom',
+                'form-email': 'Email',
+                'form-message': 'Message',
+                'form-submit': 'Envoyer',
+                'form-success': 'Merci ! Votre message a été envoyé.',
+                'footer-text': '&copy; 2024 Stitch & Style. Tous droits réservés.'
+            },
+            'it': {
+                'nav-about': 'Chi siamo',
+                'nav-services': 'Servizi',
+                'nav-portfolio': 'Portfolio',
+                'nav-testimonials': 'Testimonianze',
+                'nav-contact': 'Contatto',
+                'nav-order': 'Ordina ora',
+                'hero-title': 'Il Tuo Stile, La Nostra Officina',
+                'hero-subtitle': 'Creiamo capi unici che ti vestono perfettamente.',
+                'hero-button': 'Inizia il tuo ordine personalizzato',
+                'about-title': 'Chi siamo',
+                'about-description': 'Siamo un team di sarti esperti appassionati del nostro mestiere. Crediamo che i vestiti non debbano essere solo belli, ma anche vestire perfettamente. Ogni cliente riceve un approccio personalizzato, dalla scelta del tessuto alla prova finale.',
+                'about-card1-title': 'Approccio personalizzato',
+                'about-card1-description': 'Ascoltiamo i tuoi desideri per creare un capo che rifletta la tua personalità.',
+                'about-card2-title': 'Alta qualità',
+                'about-card2-description': 'Utilizziamo solo i migliori materiali e tecniche di cucito tradizionali per la durabilità.',
+                'about-card3-title': 'Vestibilità impeccabile',
+                'about-card3-description': 'I nostri prodotti si adattano perfettamente, mettendo in risalto le tue migliori caratteristiche.',
+                'services-title': 'I nostri servizi',
+                'services-description': 'Offriamo una vasta gamma di servizi di sartoria su misura:',
+                'services-card1-title': 'Abiti da lavoro',
+                'services-card1-description': 'Eleganza e comfort per la tua immagine professionale.',
+                'services-card2-title': 'Abiti da sera',
+                'services-card2-description': 'Creiamo abiti che ti faranno brillare in ogni evento.',
+                'services-card3-title': 'Abbigliamento casual',
+                'services-card3-description': 'Comfort e stile in ogni dettaglio per il tuo guardaroba quotidiano.',
+                'portfolio-title': 'Il nostro portfolio',
+                'portfolio-description': 'Dai un\'occhiata ad alcuni dei nostri lavori recenti.',
+                'testimonials-title': 'Testimonianze dei clienti',
+                'testimonials-description': 'Parole di apprezzamento da coloro che ci hanno affidato il loro stile.',
+                'testimonial1-text': '"La professionalità e l\'attenzione ai dettagli sono di prim\'ordine. Il vestito mi sta perfettamente. Sono molto soddisfatto del risultato."',
+                'testimonial1-author': '- Alessandro I.',
+                'testimonial2-text': '"Il mio abito da sera ha superato ogni aspettativa. Grazie per avermi aiutato a realizzare il mio sogno!"',
+                'testimonial2-author': '- Maria K.',
+                'testimonial3-text': '"Non è la prima volta che ordino vestiti qui. Il risultato è perfetto ogni volta. Grazie per il tuo lavoro!"',
+                'testimonial3-author': '- Elena P.',
+                'contact-title': 'Contatto',
+                'contact-description': 'Contattaci nel modo che ti è più comodo.',
+                'contact-info-title': 'I nostri contatti',
+                'form-title': 'Invia un messaggio',
+                'form-name': 'Il tuo nome',
+                'form-email': 'Email',
+                'form-message': 'Messaggio',
+                'form-submit': 'Invia',
+                'form-success': 'Grazie! Il tuo messaggio è stato inviato.',
+                'footer-text': '&copy; 2024 Stitch & Style. Tutti i diritti riservati.'
+            },
+            'zh': {
+                'nav-about': '关于我们',
+                'nav-services': '服务',
+                'nav-portfolio': '作品集',
+                'nav-testimonials': '客户评价',
+                'nav-contact': '联系我们',
+                'nav-order': '立即订购',
+                'hero-title': '您的风格，我们的工坊',
+                'hero-subtitle': '我们创造完全适合您的独特服装。',
+                'hero-button': '开始您的定制订单',
+                'about-title': '关于我们',
+                'about-description': '我们是一支经验丰富的裁缝团队，对我们的手艺充满热情。我们相信衣服不仅要美观，还要完美合身。每位客户都会得到个性化的对待，从选择面料到最终试穿。',
+                'about-card1-title': '个性化方法',
+                'about-card1-description': '我们倾听您的意愿，创造出能反映您个性的作品。',
+                'about-card2-title': '高品质',
+                'about-card2-description': '我们只使用最好的材料和传统的缝纫技术来确保耐用性。',
+                'about-card3-title': '完美合身',
+                'about-card3-description': '我们的产品完美贴合，突出您的最佳特征。',
+                'services-title': '我们的服务',
+                'services-description': '我们提供广泛的定制裁缝服务：',
+                'services-card1-title': '商务套装',
+                'services-card1-description': '优雅和舒适，打造您的职业形象。',
+                'services-card2-title': '晚礼服',
+                'services-card2-description': '我们创造让您在任何活动中都光彩照人的礼服。',
+                'services-card3-title': '休闲装',
+                'services-card3-description': '每个细节都注重舒适和风格，打造您的日常衣橱。',
+                'portfolio-title': '我们的作品集',
+                'portfolio-description': '看看我们最近的一些作品。',
+                'testimonials-title': '客户评价',
+                'testimonials-description': '那些信任我们风格的人的感激之词。',
+                'testimonial1-text': '"专业精神和对细节的关注是一流的。这套西装非常合身。我对结果非常满意。"',
+                'testimonial1-author': '- 亚历山大·伊.',
+                'testimonial2-text': '"我的晚礼服超出了所有预期。感谢您帮助我实现我的梦想！"',
+                'testimonial2-author': '- 玛丽亚·K.',
+                'testimonial3-text': '"这已经不是我第一次在这里订购衣服了。结果每次都完美。感谢您的工作！"',
+                'testimonial3-author': '- 叶莲娜·P.',
+                'contact-title': '联系我们',
+                'contact-description': '通过您方便的方式与我们联系。',
+                'contact-info-title': '我们的联系方式',
+                'form-title': '发送消息',
+                'form-name': '你的名字',
+                'form-email': '电子邮件',
+                'form-message': '消息',
+                'form-submit': '发送',
+                'form-success': '谢谢！您的消息已发送。',
+                'footer-text': '&copy; 2024 Stitch & Style. 版权所有。'
+            },
+            'hi': {
+                'nav-about': 'हमारे बारे में',
+                'nav-services': 'सेवाएं',
+                'nav-portfolio': 'पोर्टफोलियो',
+                'nav-testimonials': 'प्रशंसापत्र',
+                'nav-contact': 'संपर्क',
+                'nav-order': 'अभी ऑर्डर करें',
+                'hero-title': 'आपकी शैली, हमारी कार्यशाला',
+                'hero-subtitle': 'हम अद्वितीय परिधान बनाते हैं जो आपको पूरी तरह से फिट होते हैं।',
+                'hero-button': 'अपना कस्टम ऑर्डर शुरू करें',
+                'about-title': 'हमारे बारे में',
+                'about-description': 'हम अनुभवी दर्जी की एक टीम हैं जो हमारे शिल्प के प्रति जुनूनी हैं। हमारा मानना ​​है कि कपड़े न केवल सुंदर होने चाहिए, बल्कि पूरी तरह से फिट भी होने चाहिए। प्रत्येक ग्राहक को कपड़े चुनने से लेकर अंतिम फिटिंग तक, एक व्यक्तिगत दृष्टिकोण प्राप्त होता है।',
+                'about-card1-title': 'व्यक्तिगत दृष्टिकोण',
+                'about-card1-description': 'हम आपकी इच्छाओं को सुनते हैं ताकि एक ऐसा टुकड़ा बनाया जा सके जो आपके व्यक्तित्व को दर्शाता है।',
+                'about-card2-title': 'उच्च गुणवत्ता',
+                'about-card2-description': 'हम स्थायित्व के लिए केवल सर्वोत्तम सामग्री और पारंपरिक सिलाई तकनीकों का उपयोग करते हैं।',
+                'about-card3-title': 'त्रुटिहीन फिट',
+                'about-card3-description': 'हमारे उत्पाद आपकी सर्वोत्तम विशेषताओं को उजागर करते हुए, पूरी तरह से फिट होते हैं।',
+                'services-title': 'हमारी सेवाएं',
+                'services-description': 'हम कस्टम सिलाई सेवाओं की एक विस्तृत श्रृंखला प्रदान करते हैं:',
+                'services-card1-title': 'व्यावसायिक सूट',
+                'services-card1-description': 'आपके पेशेवर छवि के लिए लालित्य और आराम।',
+                'services-card2-title': 'शाम के गाउन',
+                'services-card2-description': 'हम ऐसे कपड़े बनाते हैं जो आपको किसी भी कार्यक्रम में चमका देंगे।',
+                'services-card3-title': 'कैज़ुअल कपड़े',
+                'services-card3-description': 'आपके दैनिक कपड़ों के लिए हर विवरण में आराम और शैली।',
+                'portfolio-title': 'हमारा पोर्टफोलियो',
+                'portfolio-description': 'हमारे कुछ हालिया काम पर एक नज़र डालें।',
+                'testimonials-title': 'ग्राहक प्रशंसापत्र',
+                'testimonials-description': 'उन लोगों से सराहना के शब्द जिन्होंने अपनी शैली के साथ हम पर भरोसा किया है।',
+                'testimonial1-text': '"पेशेवरता और विस्तार पर ध्यान शीर्ष पर हैं। सूट पूरी तरह से फिट बैठता है। मैं परिणाम से बहुत संतुष्ट हूं।"',
+                'testimonial1-author': '- अलेक्जेंडर इ.',
+                'testimonial2-text': '"मेरे शाम के गाउन ने सभी उम्मीदों को पार कर दिया। मेरे सपने को हकीकत में बदलने में मेरी मदद करने के लिए धन्यवाद!"',
+                'testimonial2-author': '- मारिया के.',
+                'testimonial3-text': '"यह पहली बार नहीं है जब मैंने यहां कपड़े ऑर्डर किए हैं। परिणाम हर बार एकदम सही होता है। आपके काम के लिए धन्यवाद!"',
+                'testimonial3-author': '- एलेना पी.',
+                'contact-title': 'संपर्क',
+                'contact-description': 'अपने लिए सुविधाजनक तरीके से हमसे संपर्क करें।',
+                'contact-info-title': 'हमारे संपर्क',
+                'form-title': 'एक संदेश भेजें',
+                'form-name': 'आपका नाम',
+                'form-email': 'ईमेल',
+                'form-message': 'संदेश',
+                'form-submit': 'भेजें',
+                'form-success': 'धन्यवाद! आपका संदेश भेज दिया गया है।',
+                'footer-text': '&copy; 2024 Stitch & Style. सभी अधिकार सुरक्षित।'
+            }
+        };
+
+        const elementsToTranslate = document.querySelectorAll('[data-lang-key]');
+        const langMenuBtn = document.getElementById('lang-menu-btn');
+        const langMenu = document.getElementById('lang-menu');
+        const languageSelectMobile = document.getElementById('language-select-mobile');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        const modal = document.getElementById('image-modal');
+        const modalImage = document.getElementById('modal-image');
+        const closeBtn = document.querySelector('.close-btn');
+        const contactForm = document.getElementById('contact-form');
+        const successMessage = document.getElementById('success-message');
+
+        function setLanguage(lang) {
+            document.documentElement.lang = lang;
+            elementsToTranslate.forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            localStorage.setItem('selectedLang', lang);
+        }
+
+        function loadLanguage() {
+            const storedLang = localStorage.getItem('selectedLang') || 'ru';
+            setLanguage(storedLang);
+            languageSelectMobile.value = storedLang;
+        }
+
+        window.addEventListener('load', loadLanguage);
+
+        langMenuBtn.addEventListener('click', (event) => {
+            event.stopPropagation();
+            langMenu.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!langMenu.contains(event.target) && event.target !== langMenuBtn) {
+                langMenu.classList.add('hidden');
+            }
+        });
+
+        langMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                const lang = event.currentTarget.getAttribute('data-lang');
+                setLanguage(lang);
+                languageSelectMobile.value = lang;
+                langMenu.classList.add('hidden');
+            });
+        });
+
+        languageSelectMobile.addEventListener('change', (event) => {
+            setLanguage(event.target.value);
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        portfolioItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const imageUrl = item.getAttribute('data-image');
+                modalImage.src = imageUrl;
+                modal.style.display = 'flex';
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        contactForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            contactForm.reset();
+            successMessage.classList.remove('hidden');
+            setTimeout(() => {
+                successMessage.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
